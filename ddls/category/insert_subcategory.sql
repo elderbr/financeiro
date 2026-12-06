@@ -128,6 +128,19 @@ VALUES
        ('Revisões periódicas', 10),
        ('Funilaria', 10),
        ('Aluguel de garagem', 10),
-       ('Outros', 10)
+       ('Outros', 10),
+       -- Vestuário
+       ('Roupas', 11),
+       ('Calçados', 11),
+       ('Roupas íntimas', 11),
+       ('Manutenção e conservação', 11),
+       ('Outros', 11),
+       -- Cuidados Pessoais
+       ('Outros', 12),
+       ('Barbearia e depilação', 12),
+       ('Salão de beleza', 12),
+       ('Higiene', 12),
+       ('Cosméticos e maquiagem', 12),
+       ('Cuidados íntimos', 12)       
        ;
        
