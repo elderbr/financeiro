@@ -1,4 +1,4 @@
-INSERT INTO tb_type (type_name)
+INSERT INTO tb_category (ctg_name)
 VALUES ('Casa'),
        ('Educação'),
        ('Transporte'),
@@ -9,4 +9,6 @@ VALUES ('Casa'),
        ('Viagens'),
        ('Reservas e Investimentos'),
        ('Carro'),
+       ('Vestuário'),
+       ('Cuidados Pessoais'),
        ('Outros');
