@@ -5,6 +5,7 @@ CREATE OR REPLACE VIEW vw_expense_category AS
         exp.exp_value,
         exp.exp_type,
         exp.exp_created_at,
+        CONCAT(exp.installment_number, '/', exp.installment_total) AS installment_number,
         -- Gasto
         used.person_id AS person_id_used,
         used.person_name AS person_name_used,
