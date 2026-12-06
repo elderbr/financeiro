@@ -21,7 +21,8 @@ CREATE TABLE IF NOT EXISTS tb_wallet (
 	-- Verificando se o tipo de conta é Pessoal ou Familiar, sendo 1 para Pessoal e 2 para Familiar
 	CONSTRAINT chk_wallet_type
         CHECK (wallet_type IN ('Pessoal', 'Familiar'))
-)ENGINE=InnoDB;
+)ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci
+COMMENT='Criando tabela carteira';
 
 -- 1) Deve FALHAR (active = 2)
 INSERT INTO tb_wallet (person_id, wallet_name, wallet_active)
@@ -39,6 +40,7 @@ VALUES (1, 'Teste', 'Outro');
 
 -- 4) Deve PASSAR (nomes duplicados para pessoas diferentes)
 INSERT INTO tb_wallet (person_id, wallet_name) VALUES (1, 'PicPay');
+INSERT INTO tb_wallet (person_id, wallet_name) VALUES (1, 'Sodex');
 INSERT INTO tb_wallet (person_id, wallet_name) VALUES (2, 'Itaú');
 -- Ambos devem ser criados
 
@@ -47,5 +49,5 @@ DELETE FROM tb_person WHERE person_id = 1;
 -- Erro esperado: Cannot delete or update a parent row: a foreign key constraint fails
 
 
-
+UPDATE tb_wallet SET wallet_type = 'Familiar' WHERE wallet_id = 4;
 SELECT * FROM tb_wallet;

@@ -17,20 +17,11 @@ CREATE TABLE IF NOT EXISTS tb_member (
     -- Constraint para garantir que não haja sobreposição de períodos
     CONSTRAINT chk_member_periodo_valido CHECK (
         member_departure_at IS NULL OR member_departure_at >= member_entry_at
-    )
-)ENGINE=InnoDB;
-
--- Adicionando novos membros
-INSERT INTO tb_member (person_id, family_id) VALUES (1,1), (2,1);
-INSERT INTO tb_member (person_id, family_id) VALUES (3,2), (4,2);
-INSERT INTO tb_member (person_id, family_id) VALUES (4,1);
-
--- Alterando a pessoa de família
-CALL sp_member_update(3, 1);
+    ),
+    UNIQUE KEY uk_member (person_id, family_id),
+    INDEX idx_member (member_departure_at)
+) ENGINE=INNODB
+COMMENT='Criando a tabela de cadastro de membros da família';
 
 SELECT * FROM tb_member;
-
-
-
-
 

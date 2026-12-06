@@ -11,6 +11,13 @@ BEGIN
 	-- Criando váriavel
     DECLARE v_family_id BIGINT;
     
+    -- Tratamento de erros com rollback automático
+	DECLARE EXIT HANDLER FOR SQLEXCEPTION
+	BEGIN
+		ROLLBACK;
+		RESIGNAL;  -- Re-lança o erro para quem chamou
+	END;
+    
     START TRANSACTION;    
 		
 		SELECT family_id INTO v_family_id FROM tb_member WHERE person_id = p_person_id AND member_departure_at IS NULL;

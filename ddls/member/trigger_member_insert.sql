@@ -1,8 +1,8 @@
--- DROP TRIGGER trg_validate_family_member_insert;
+-- DROP TRIGGER trg_before_insert_validate_member;
 
 DELIMITER $$
 
-CREATE TRIGGER trg_validate_member_insert
+CREATE TRIGGER trg_before_insert_validate_member
 BEFORE INSERT ON tb_member
 FOR EACH ROW
 BEGIN

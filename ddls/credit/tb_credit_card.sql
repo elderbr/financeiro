@@ -12,7 +12,10 @@ CREATE TABLE IF NOT EXISTS tb_credit_card (
     CONSTRAINT chk_credit_limit CHECK (credit_limit > 0),
     -- Valida o valor para uso de terceiros deve ser igual ou maior que zero
     CONSTRAINT chk_credit_percentage CHECK (credit_percentage >= 0)
-);
+)ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci
+COMMENT='Criando tabela de carteira do tipo cartão de crédito';
+
+
 INSERT INTO tb_credit_card (card_config_id, credit_limit, credit_percentage) VALUES (1, 10000.00, 15.52);
 INSERT INTO tb_credit_card (card_config_id, credit_limit, credit_percentage) VALUES (2, -10, 10.00);
 INSERT INTO tb_credit_card (card_config_id, credit_limit, credit_percentage) VALUES (1, 10000, -10.00);

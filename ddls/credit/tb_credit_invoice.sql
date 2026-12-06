@@ -9,6 +9,7 @@ CREATE TABLE IF NOT EXISTS tb_credit_invoice (
     invoice_used_another DECIMAL(10,2) NOT NULL DEFAULT 0 COMMENT 'Valores usado por terceiros',
     invoice_paid BOOLEAN NOT NULL DEFAULT FALSE COMMENT 'Se a fatura foi paga',
     credit_id BIGINT NOT NULL
-);
+)ENGINE=INNODB DEFAULT CHARSET=UTF8MB4
+COMMENT='Criando a tabela de faturas de crédito associadas a um crédito específico';
 
 SELECT * FROM tb_credit_invoice;
