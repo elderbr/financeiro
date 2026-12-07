@@ -9,8 +9,9 @@ CREATE TABLE IF NOT EXISTS tb_income_category (
     CONSTRAINT pk_income_category PRIMARY KEY (icmctg_id),
     -- Nome da categoria deve ser único
     CONSTRAINT uq_income_category_name UNIQUE (icmctg_name),
-    -- Validação do nome da categoria
-    CONSTRAINT chk_income_category_name CHECK (LENGTH(icmctg_name) > 3)
+    -- Validação do nome da categoria com 3 ou mais caracteres
+    CONSTRAINT chk_income_category_name CHECK (LENGTH(icmctg_name) >= 3),
+    INDEX idx_income_category_name (icmctg_name)
 )ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci
 COMMENT='Criando tabela de categorias de renda';
 
