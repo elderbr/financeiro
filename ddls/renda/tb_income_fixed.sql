@@ -7,11 +7,15 @@ CREATE TABLE IF NOT EXISTS tb_income_fixed (
     icmfx_name VARCHAR(255) NOT NULL COMMENT 'Nome da renda fixa',
     icmfx_value DECIMAL(10,2) NOT NULL COMMENT 'Valor da renda fixa',
     icmfx_day TINYINT UNSIGNED NOT NULL DEFAULT 5 COMMENT 'Dia do recebimento da renda fixa',
+    income_category_id BIGINT NOT NULL COMMENT 'ID da categoria de renda fixa',
     wallet_id BIGINT NOT NULL COMMENT 'ID da carteira associada à renda fixa',
     person_id BIGINT NOT NULL COMMENT 'ID do usuário que adicionou a renda fixa',
     icmfx_create_at DATE DEFAULT (CURRENT_DATE) COMMENT 'Data de criação da renda fixa',
     -- Criação da chave primária
     CONSTRAINT pk_income_fixed PRIMARY KEY (icmfx_id),
+    -- Chave estrangeira para a categoria de renda fixa
+    CONSTRAINT fk_income_fixed_category FOREIGN KEY (income_category_id) 
+        REFERENCES tb_income_category(icmctg_id),
     -- Nome da categoria deve ser único
     CONSTRAINT uq_income_fixed_name UNIQUE (icmfx_name),
     -- Validação do nome da categoria com 3 ou mais caracteres
