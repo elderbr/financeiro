@@ -1,7 +1,9 @@
 INSERT INTO tb_income_category (icmctg_name)
 VALUES 
 ('Outros'),
-('Salário'), 
+('Salário'),
+('Adiantamento Salário'),
+('13º Salário'),
 ('Aposentadorias'), 
 ('Pensões'), 
 ('Aluguéis'),
