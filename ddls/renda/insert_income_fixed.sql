@@ -16,7 +16,7 @@ INSERT INTO tb_income_fixed (
 (
 	'Adiantamento Salárial', 
     1766.72, 
-    5, 
+    25, 
     13, 
     4, 
     1
