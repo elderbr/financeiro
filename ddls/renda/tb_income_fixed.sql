@@ -10,6 +10,8 @@ CREATE TABLE IF NOT EXISTS tb_income_fixed (
     wallet_id BIGINT NOT NULL COMMENT 'ID da carteira associada à renda fixa',
     person_id BIGINT NOT NULL COMMENT 'ID do usuário que adicionou a renda fixa',
     icmfx_create_at DATE DEFAULT (CURRENT_DATE) COMMENT 'Data de criação da renda fixa',
+    icmfx_active BOOLEAN NOT NULL DEFAULT TRUE COMMENT 'Indica se a renda fixa está ativa',
+    icmfx_type ENUM('Diário', 'Semanal', 'Mensal', 'Bimestral', 'Anual') NOT NULL COMMENT 'Tipo de renda fixa',
     -- Criação da chave primária
     CONSTRAINT pk_income_fixed PRIMARY KEY (icmfx_id),
     -- Chave estrangeira para a categoria de renda fixa
