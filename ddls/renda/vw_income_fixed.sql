@@ -11,6 +11,7 @@ CREATE OR REPLACE VIEW vw_income_fixed AS
 		INNER JOIN tb_income_category ctg ON ctg.icmctg_id = fxd.income_category_id
 		INNER JOIN tb_wallet wlt ON wlt.wallet_id = fxd.wallet_id
 		INNER JOIN tb_person ps ON ps.person_id = fxd.person_id
+        ORDER BY icmfx_create_at, icmfx_day
 ;
 
 SELECT * FROM vw_income_fixed;
